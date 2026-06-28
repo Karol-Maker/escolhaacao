@@ -63,14 +63,12 @@ df["Margem_Desconto_%"] = df.apply(
     axis=1,
 )
 
-# 3. Filtragem Inteligente (Ações Atrativas: Desconto acima de 20%)
-# De acordo com os critérios definidos no relatório
+# 3. Filtragem Inteligente (Ações Atrativas: Desconto acima de 20%
 margem_minima = 20.0
 df_atrativas = df[df["Margem_Desconto_%"] >= margem_minima].sort_values(
     by="Margem_Desconto_%", ascending=False
 )
 
-# --- Exibição dos Resultados ---
 print("=== TODAS AS SMALL CAPS AVALIADAS ===")
 print(
     df[

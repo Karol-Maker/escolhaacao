@@ -4,19 +4,18 @@ from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
 
-# --- MODELAGEM MATEMÁTICA CONFORME DIRETRIZES DOCENTES ---
+
 def calcular_metricas(lpa, vpa, preco_atual, dy):
-    # 1. Fórmula Clássica de Graham (PJ_Graham)
+   
     pj_graham = np.sqrt(22.5 * lpa * vpa) if (lpa > 0 and vpa > 0) else 0
-    
-    # 2. Modelo de Rendimentos de Dividendos - Método de Bazin (PJ_Div)
+  
     d0 = preco_atual * dy
     pj_div = d0 / 0.06 if d0 > 0 else 0
     
-    # 3. Preço Justo Final (PJ) - Média aritmética simples entre os dois modelos
+    
     pj_final = (pj_graham + pj_div) / 2
     
-    # 4. Fórmula da Margem de Desconto (D)
+   
     margem = ((pj_final - preco_atual) / pj_final) * 100 if pj_final > 0 else 0
     return pj_final, margem
 
@@ -200,8 +199,8 @@ HTML_SOBRE = f"""
         <h2>InvestingPro</h2>
         <p>Ações Escolhidas por IA</p>
         <ul class="nav-menu">
-            <li><a href="/">📊 Painel de Ativos</a></li>
-            <li><a href="/sobre" class="active">💡 Sobre o Projeto</a></li>
+            <li><a href="/"> Painel de Ativos</a></li>
+            <li><a href="/sobre" class="active"> Sobre o Projeto</a></li>
         </ul>
         <div class="footer-text">Modelagem Matemática B3<br>Fórmulas de Graham e Bazin</div>
     </div>
@@ -209,12 +208,12 @@ HTML_SOBRE = f"""
         <h1>Metodologia Científica e Apresentação</h1>
         <div class="subtitle">Entenda os fundamentos e a modelagem quantitativa aplicada no desenvolvimento deste algoritmo.</div>
         <div class="info-card">
-            <h3>💡 Ideia Geral do Projeto e Contexto de Mercado</h3>
+            <h3> Ideia Geral do Projeto e Contexto de Mercado</h3>
             <p>As <strong>Small Caps</strong> enfrentam severas barreiras para atrair investidores devido à baixa liquidez, escassez de cobertura por analistas e alta volatilidade.</p>
             <p>Este projeto foi concebido para automatizar a análise fundamentalista quantitativa, eliminando os cálculos manuais lentos e gerando alertas imediatos.</p>
         </div>
         <div class="info-card">
-            <h3>🧮 Modelagem Matemática e Memorial de Cálculo</h3>
+            <h3> Modelagem Matemática e Memorial de Cálculo</h3>
             <p><strong>1. Fórmula Clássica de Graham:</strong></p>
             <div class="formula-box">PJ_Graham = √(22,5 × LPA × VPA)</div>
             <p><strong>2. Modelo de Rendimentos (Bazin):</strong></p>
